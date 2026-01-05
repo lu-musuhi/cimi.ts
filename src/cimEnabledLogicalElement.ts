@@ -267,7 +267,7 @@ export abstract class CIM_EnabledLogicalElement extends CIM_LogicalElement {
      * Returns null if no job is associated or if the state change is synchronous.
      */
     get job(): CIM_Job | null {
-        if (isSet(this._job)) return this._job;
+        if (isSet(this._job) && this._job) return this._job;
         return null;
     }
     /**
@@ -320,12 +320,6 @@ export abstract class CIM_EnabledLogicalElement extends CIM_LogicalElement {
             (this.constructor as typeof CIM_EnabledLogicalElement).availableRequestedStates;
         this._needsJob = false;
         this._requestedTimeOut = 0;
-        /*
-         * removed, becuse it ruined lifecylcle - start in inherited classes
-        if (enabledDefault === cim_logicalElementEnabledDefault.ENABLED) {
-            this.requestStateChange(cim_RequestedState.ENABLED, timeoutPeriod);
-        }
-        */
     }
 
     /**

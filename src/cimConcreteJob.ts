@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/naming-convention */
-import { CIM_Job_JSON, CimDateTime } from './cimInterfaces.js';
+import { type CIM_Job_JSON, type CimDateTime } from './cimInterfaces.js';
 import { CIM_Job } from './cimJob.js';
 import { cim_StateChangeReturn } from './logicalElementTypes.js';
 export interface CIM_JobInParameters {
@@ -40,6 +40,19 @@ export interface CIM_ConcreteJob_JSON extends CIM_Job_JSON {
     JobInParameters: string | null;
     JobOutParameters: string | null;
 }
+/**
+ * CIM_ConcreteJob - Concrete and instantiable unit of work.
+ *
+ * @extends CIM_Job
+ *
+ * @version 2.38.0
+ * @umlPackagePath CIM::Core::CoreElements
+ * @dmtfSpec DSP0004 - DMTF CIM Schema 2.7
+ *
+ * @description
+ * A concrete version of Job. This class represents a generic and instantiable
+ * unit of work, such as a batch or a print job.
+ */
 export abstract class CIM_ConcreteJob extends CIM_Job {
     private static readonly FIVE_MINUTES = 5 * 60 * 1000;
     // =====================================================================
@@ -56,30 +69,39 @@ export abstract class CIM_ConcreteJob extends CIM_Job {
     // =====================================================================
 
     /**
-     * CIM_ConcreteJob.InstanceID
-     * MUST uniquely identify the instance in the namespace.
+     * InstanceID uniquely identifies the instance within the namespace.
+     *
+     * @cimProperty InstanceID
+     * @key true
      */
     get instanceId(): string {
         return this._instanceIdStr;
     }
 
     /**
-     * CIM_ConcreteJob.JobState (uint16)
+     * JobState indicates the operational state of the Job.
+     *
+     * @cimProperty JobState
      */
     get jobState(): JobState {
         return this._jobStateValue;
     }
 
     /**
-     * Last time the job state changed (ms since epoch)
+     * The date/time when the state of the Job last changed.
+     *
+     * @cimProperty TimeOfLastStateChange
      */
     get timeOfLastStateChangeMs(): number {
         return this._timeOfLastStateChangeMs;
     }
 
     /**
-     * TimeBeforeRemoval as milliseconds interval.
-     * "The amount of time that the Job is retained after it has finished executing"
+     * The amount of time the Job is retained after completion.
+     *
+     * @cimProperty TimeBeforeRemoval
+     * @write true
+     * @required true
      */
     get timeBeforeRemovalMs(): number {
         return this._timeBeforeRemovalMs;
@@ -93,14 +115,20 @@ export abstract class CIM_ConcreteJob extends CIM_Job {
     }
 
     /**
-     * Strongly typed view of JobInParameters (runtime object)
+     * Job input parameters as a strongly typed runtime object.
+     *
+     * @cimProperty JobInParameters
+     * @embeddedObject true
      */
     get jobInParameters(): CIM_JobInParameters {
         return this._jobInParametersObj;
     }
 
     /**
-     * Strongly typed view of JobOutParameters (runtime object)
+     * Job output parameters as a strongly typed runtime object.
+     *
+     * @cimProperty JobOutParameters
+     * @embeddedObject true
      */
     get jobOutParameters(): CIM_JobOutParameters {
         return this._jobOutParametersObj;

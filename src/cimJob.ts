@@ -1,5 +1,5 @@
 import { CIM_LogicalElement } from "./cimLogicalElement.js";
-import { CimDateTime, CIM_RecoveryAction, CIM_LocalOrUtcTime, CIM_Job_JSON } from "./cimInterfaces.js";
+import { type CimDateTime, CIM_RecoveryAction, CIM_LocalOrUtcTime, type CIM_Job_JSON } from "./cimInterfaces.js";
 
 /* eslint-disable @typescript-eslint/naming-convention */
 
@@ -7,6 +7,21 @@ import { CimDateTime, CIM_RecoveryAction, CIM_LocalOrUtcTime, CIM_Job_JSON } fro
 const UINT16_MAX = 0xFFFF;      // 65535
 const UINT32_MAX = 0xFFFFFFFF;  // 4294967295
 
+/**
+ * CIM_Job - LogicalElement representing an executing unit of work.
+ *
+ * @abstract
+ * @extends CIM_LogicalElement
+ *
+ * @version 2.45.0
+ * @umlPackagePath CIM::Core::CoreElements
+ * @dmtfSpec DSP0004 - DMTF CIM Schema 2.7
+ *
+ * @description
+ * A Job is a LogicalElement that represents an executing unit of work, such as
+ * a script or a print job. A Job is distinct from a Process in that a Job can be
+ * scheduled or queued, and its execution is not limited to a single system.
+ */
 export abstract class CIM_Job extends CIM_LogicalElement {
     // ===================================================================
     // LAYER 1: Runtime Properties (internal, optimized for performance)
@@ -41,6 +56,12 @@ export abstract class CIM_Job extends CIM_LogicalElement {
     // ===================================================================
     // Use these in your JobCenter, Services, and executors
 
+    /**
+     * Indicates whether the job should be automatically deleted upon completion.
+     *
+     * @cimProperty DeleteOnCompletion
+     * @write true
+     */
     get deleteOnCompletion(): boolean {
         return this._deleteOnCompletionFlag;
     }
@@ -50,7 +71,9 @@ export abstract class CIM_Job extends CIM_LogicalElement {
     }
 
     /**
-     * Runtime elapsed time in milliseconds
+     * The time interval that the Job has been executing or total execution time.
+     *
+     * @cimProperty ElapsedTime
      */
     get elapsedTimeMs(): number {
         if (this._elapsedTimeMs != null) {
@@ -62,14 +85,33 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         return Date.now() - this._startTimeMs;
     }
 
+    /**
+     * Vendor-specific error code for the last execution.
+     *
+     * @cimProperty ErrorCode
+     * @modelCorrespondence CIM_Job.ErrorDescription
+     */
     get errorCode(): number {
         return this._errorCodeValue;
     }
 
+    /**
+     * Vendor-specific error description for the last execution.
+     *
+     * @cimProperty ErrorDescription
+     * @modelCorrespondence CIM_Job.ErrorCode
+     */
     get errorDescription(): string {
         return this._errorDescriptionStr;
     }
 
+    /**
+     * The number of times that the Job should be run.
+     *
+     * @cimProperty JobRunTimes
+     * @write true
+     * @default 1
+     */
     get jobRunTimes(): number {
         return this._jobRunTimesValue;
     }
@@ -81,14 +123,32 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._jobRunTimesValue = value;
     }
 
+    /**
+     * Free-form status string for the Job.
+     *
+     * @cimProperty JobStatus
+     * @modelCorrespondence CIM_ManagedSystemElement.OperationalStatus
+     */
     get jobStatus(): string {
         return this._jobStatusStr;
     }
 
+    /**
+     * Indicates whether the Job times are local or UTC.
+     *
+     * @cimProperty LocalOrUtcTime
+     * @write true
+     */
     get localOrUtcTime(): CIM_LocalOrUtcTime {
         return this._localOrUtcTimeValue;
     }
 
+    /**
+     * The user to be notified upon Job completion or failure.
+     *
+     * @cimProperty Notify
+     * @write true
+     */
     get notify(): string {
         return this._notifyStr;
     }
@@ -97,10 +157,22 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._notifyStr = value;
     }
 
+    /**
+     * Recovery action description when RecoveryAction is Other.
+     *
+     * @cimProperty OtherRecoveryAction
+     * @modelCorrespondence CIM_Job.RecoveryAction
+     */
     get otherRecoveryAction(): string | null {
         return this._otherRecoveryActionStr;
     }
 
+    /**
+     * The user or service/method name that submitted the Job.
+     *
+     * @cimProperty Owner
+     * @modelCorrespondence CIM_OwningJobElement
+     */
     get owner(): string {
         return this._ownerStr;
     }
@@ -109,6 +181,14 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._ownerStr = value;
     }
 
+    /**
+     * Percentage of the Job that has completed.
+     *
+     * @cimProperty PercentComplete
+     * @units Percent
+     * @minValue 0
+     * @maxValue 101
+     */
     get percentComplete(): number {
         return this._percentCompleteValue;
     }
@@ -120,6 +200,12 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._percentCompleteValue = value;
     }
 
+    /**
+     * Indicates the urgency or importance of execution.
+     *
+     * @cimProperty Priority
+     * @write true
+     */
     get priority(): number {
         return this._priorityValue;
     }
@@ -131,10 +217,24 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._priorityValue = value;
     }
 
+    /**
+     * Recovery action to take for an unsuccessfully run Job.
+     *
+     * @cimProperty RecoveryAction
+     * @modelCorrespondence CIM_Job.OtherRecoveryAction
+     */
     get recoveryAction(): CIM_RecoveryAction {
         return this._recoveryActionValue;
     }
 
+    /**
+     * The day in the month on which the Job should be processed.
+     *
+     * @cimProperty RunDay
+     * @write true
+     * @minValue -31
+     * @maxValue 31
+     */
     get runDay(): number {
         return this._runDayValue;
     }
@@ -150,6 +250,12 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._runDayValue = value;
     }
 
+    /**
+     * Day of the week used with RunDay to indicate the processing date.
+     *
+     * @cimProperty RunDayOfWeek
+     * @write true
+     */
     get runDayOfWeek(): number {
         return this._runDayOfWeekValue;
     }
@@ -165,6 +271,12 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._runDayOfWeekValue = value;
     }
 
+    /**
+     * The month during which the Job should be processed (0-11).
+     *
+     * @cimProperty RunMonth
+     * @write true
+     */
     get runMonth(): number {
         return this._runMonthValue;
     }
@@ -178,10 +290,23 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._runMonthValue = value;
     }
 
+    /**
+     * The time interval after midnight when the Job should be processed.
+     *
+     * @cimProperty RunStartInterval
+     * @write true
+     */
     get runStartIntervalMs(): number | undefined {
         return this._runStartIntervalMs;
     }
 
+    /**
+     * The time that the Job is scheduled to start.
+     *
+     * @cimProperty ScheduledStartTime
+     * @deprecated Use RunMonth/RunDay/RunDayOfWeek/RunStartInterval.
+     * @write true
+     */
     get scheduledStartTimeMs(): number | undefined {
         return this._scheduledStartTimeMs;
     }
@@ -190,14 +315,31 @@ export abstract class CIM_Job extends CIM_LogicalElement {
         this._scheduledStartTimeMs = value;
     }
 
+    /**
+     * The time that the Job was actually started.
+     *
+     * @cimProperty StartTime
+     */
     get startTimeMs(): number | undefined {
         return this._startTimeMs;
     }
 
+    /**
+     * The time that the Job was submitted to execute.
+     *
+     * @cimProperty TimeSubmitted
+     */
     get timeSubmittedMs(): number {
         return this._timeSubmittedMs;
     }
 
+    /**
+     * The time after which the Job is invalid or should be stopped.
+     *
+     * @cimProperty UntilTime
+     * @write true
+     * @modelCorrespondence CIM_Job.LocalOrUtcTime
+     */
     get untilTimeMs(): number | undefined {
         return this._untilTimeMs;
     }

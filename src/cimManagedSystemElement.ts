@@ -6,6 +6,25 @@ import {
     cim_sysElementOperationalStatus, cim_sysElementPrimaryStatus
 } from "./sysElementTypes.js";
 
+/**
+ * CIM_ManagedSystemElement - Base class for the System Element hierarchy.
+ *
+ * @abstract
+ * @extends CIM_ManagedElement
+ *
+ * @version 2.28.0
+ * @umlPackagePath CIM::Core::CoreElements
+ * @dmtfSpec DSP0004 - DMTF CIM Schema 2.7
+ *
+ * @description
+ * CIM_ManagedSystemElement is the base class for the System Element hierarchy.
+ * Any distinguishable component of a System is a candidate for inclusion in this
+ * class. Examples of system components include:
+ * - software components such as application servers, databases, and applications
+ * - operating system components such as files, processes, and threads
+ * - device components such as disk drives, controllers, processors, and printers
+ * - physical components such as chips and cards.
+ */
 export abstract class CIM_ManagedSystemElement extends CIM_ManagedElement {
     protected _communicationStatus: cim_sysElementCommunicationStatus;
     protected _detailedStatus: cim_sysElementDetailedStatus;
@@ -16,11 +35,22 @@ export abstract class CIM_ManagedSystemElement extends CIM_ManagedElement {
     protected _operationalStatus: cim_sysElementOperationalStatus[];
     protected _statusDescriptions: string[];
 
-    // Computed property - derived from healthState
+    /**
+     * PrimaryStatus provides a high level status value.
+     *
+     * @cimProperty PrimaryStatus
+     * @modelCorrespondence CIM_ManagedSystemElement.DetailedStatus
+     * @modelCorrespondence CIM_ManagedSystemElement.HealthState
+     */
     protected get primaryStatus(): cim_sysElementPrimaryStatus {
         return this.getPrimaryStatus();
     }
 
+    /**
+     * CommunicationStatus indicates the ability to communicate with the element.
+     *
+     * @cimProperty CommunicationStatus
+     */
     protected get communicationStatus(): cim_sysElementCommunicationStatus {
         return this._communicationStatus;
     }
@@ -28,6 +58,13 @@ export abstract class CIM_ManagedSystemElement extends CIM_ManagedElement {
         this._communicationStatus = value;
     }
 
+    /**
+     * DetailedStatus complements PrimaryStatus with additional status detail.
+     *
+     * @cimProperty DetailedStatus
+     * @modelCorrespondence CIM_EnabledLogicalElement.PrimaryStatus
+     * @modelCorrespondence CIM_ManagedSystemElement.HealthState
+     */
     protected get detailedStatus(): cim_sysElementDetailedStatus {
         return this._detailedStatus;
     }
@@ -35,6 +72,11 @@ export abstract class CIM_ManagedSystemElement extends CIM_ManagedElement {
         this._detailedStatus = value;
     }
 
+    /**
+     * HealthState indicates the current health of the element.
+     *
+     * @cimProperty HealthState
+     */
     protected get healthState(): cim_sysElementHealthState {
         return this._healthState;
     }
@@ -43,6 +85,12 @@ export abstract class CIM_ManagedSystemElement extends CIM_ManagedElement {
         // primaryStatus automatically updates via computed getter
     }
 
+    /**
+     * OperatingStatus provides more detail with respect to EnabledState.
+     *
+     * @cimProperty OperatingStatus
+     * @modelCorrespondence CIM_EnabledLogicalElement.EnabledState
+     */
     protected get operatingStatus(): cim_sysElementOperatingStatus {
         return this._operatingStatus;
     }
@@ -50,6 +98,12 @@ export abstract class CIM_ManagedSystemElement extends CIM_ManagedElement {
         this._operatingStatus = value;
     }
 
+    /**
+     * InstallDate indicates when the object was installed.
+     *
+     * @cimProperty InstallDate
+     * @mappingStrings MIF.DMTF|ComponentID|001.5
+     */
     get installDate(): number {
         return this._installDate;
     }
@@ -57,6 +111,12 @@ export abstract class CIM_ManagedSystemElement extends CIM_ManagedElement {
         this._installDate = value;
     }
 
+    /**
+     * Name defines the label by which the object is known.
+     *
+     * @cimProperty Name
+     * @maxLen 1024
+     */
     protected get name(): string {
         return this._name;
     }

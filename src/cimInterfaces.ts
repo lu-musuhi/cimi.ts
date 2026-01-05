@@ -239,7 +239,7 @@ export interface ICIM_ConcreteJob extends ICIM_Job {
  * ICIM_Collection interface
  *
  * Grouping of managed elements.
- * CIM_Collection is just a type alias in standard, adds no new properties.
+ * CIM_Collection is an abstract base class that adds no new properties.
  */
 export interface ICIM_Collection extends ICIM_ManagedElement {
   // No additional properties in base CIM_Collection
