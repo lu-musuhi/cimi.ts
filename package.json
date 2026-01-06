@@ -1,18 +1,30 @@
 {
-  "name": "cim.ts",
+  "name": "@lu.musuhi/cim.ts",
   "version": "0.1.0",
   "description": "TypeScript implementation of the DMTF Common Information Model (CIM) Schema classes.",
+  "keywords": [
+    "cim",
+    "dmtf"
+  ],
+  "homepage": "https://github.com/rybakovanton-metta/CIM.ts",
+  "bugs": {
+    "url": "https://github.com/rybakovanton-metta/CIM.ts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rybakovanton-metta/CIM.ts.git"
+  },
   "license": "MIT",
   "author": "Anton Rybakov (https://www.linkedin.com/in/rybakov-anton/)",
   "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "files": [
     "dist",
     "src",
@@ -26,13 +38,8 @@
     "lint": "eslint src --max-warnings=0",
     "lint:fix": "eslint src/**/*.ts --fix"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/rybakovanton-metta/CIM.ts.git"
-  },
-  "homepage": "https://github.com/rybakovanton-metta/CIM.ts",
-  "bugs": {
-    "url": "https://github.com/rybakovanton-metta/CIM.ts/issues"
+  "dependencies": {
+    "undici-types": "^7.16.0"
   },
   "devDependencies": {
     "@types/node": "^25.0.3",
