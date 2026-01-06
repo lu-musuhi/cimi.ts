@@ -307,6 +307,7 @@ export abstract class CIM_ConcreteJob extends CIM_Job {
      */
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     protected setStateSuspended(timeoutMs: number): cim_StateChangeReturn {
+        void timeoutMs;
         return cim_StateChangeReturn.NOT_SUPPORTED;
     }
     /**
@@ -365,6 +366,7 @@ export abstract class CIM_ConcreteJob extends CIM_Job {
      */
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     protected setStateService(timeoutMs: number): cim_StateChangeReturn {
+        void timeoutMs;
         return cim_StateChangeReturn.NOT_SUPPORTED;
     }
     /**
@@ -373,6 +375,7 @@ export abstract class CIM_ConcreteJob extends CIM_Job {
      */
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     protected setStateQueryPending(timeoutMs: number): cim_StateChangeReturn {
+        void timeoutMs;
         return cim_StateChangeReturn.NOT_SUPPORTED;
     }
     /**
