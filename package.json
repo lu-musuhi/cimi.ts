@@ -6,13 +6,13 @@
     "cim",
     "dmtf"
   ],
-  "homepage": "https://github.com/rybakovanton-metta/CIM.ts",
+  "homepage": "https://github.com/lu-musuhi/cimi.ts",
   "bugs": {
-    "url": "https://github.com/rybakovanton-metta/CIM.ts/issues"
+    "url": "https://github.com/lu-musuhi/cimi.ts/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rybakovanton-metta/CIM.ts.git"
+    "url": "git+https://github.com/lu-musuhi/cimi.ts.git"
   },
   "license": "MIT",
   "author": "Anton Rybakov (https://www.linkedin.com/in/rybakov-anton/)",
