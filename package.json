@@ -1,18 +1,18 @@
 {
   "name": "@lu.musuhi/cim.ts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript implementation of the DMTF Common Information Model (CIM) Schema classes.",
   "keywords": [
     "cim",
     "dmtf"
   ],
-  "homepage": "https://github.com/lu-musuhi/cimi.ts",
+  "homepage": "https://github.com/lu-musuhi/cim.ts",
   "bugs": {
-    "url": "https://github.com/lu-musuhi/cimi.ts/issues"
+    "url": "https://github.com/lu-musuhi/cim.ts/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lu-musuhi/cimi.ts.git"
+    "url": "git+https://github.com/lu-musuhi/cim.ts.git"
   },
   "license": "MIT",
   "author": "Anton Rybakov (https://www.linkedin.com/in/rybakov-anton/)",
